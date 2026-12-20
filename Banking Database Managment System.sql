@@ -187,3 +187,163 @@ where account_id = 202;
 
 select * from transactions;
 
+select * from customers;
+
+select first_name, last_name, email, phone
+from customers;
+
+select account_id, account_type, balance
+from accounts;
+
+select *
+from accounts
+where account_type = 'savings';
+
+select *
+from accounts
+where balance > 25000;
+
+select *
+from transactions
+where amount between 5000 and 20000;
+
+select *
+from customers
+where customer_id in (101, 102, 103);
+
+select *
+from customers
+where first_name like 'r%';
+
+select *
+from accounts
+where account_type = 'current';
+
+select *
+from accounts
+where balance < 15000;
+
+select *
+from transactions
+where amount between 1000 and 10000;
+
+select *
+from customers
+where customer_id in (104, 105);
+
+select *
+from customers
+where last_name like 's%';
+
+select *
+from customers
+order by first_name asc;
+
+select *
+from accounts
+order by balance desc;
+
+select distinct account_type
+from accounts;
+
+select *
+from accounts
+order by balance desc
+limit 3;
+
+select *
+from transactions
+limit 5 offset 2;
+
+select *
+from customers
+order by last_name asc;
+
+select *
+from transactions
+order by amount desc
+limit 5;
+
+select distinct transaction_type
+from transactions;
+
+select *
+from transactions
+limit 4 offset 3;
+
+
+select *
+from customers
+where phone is null;
+
+select *
+from customers
+where email is not null;
+
+select *
+from customers
+where email is null;
+
+select *
+from accounts
+where balance is not null;
+
+select account_id,
+       balance,
+       case
+           when balance >= 50000 then 'premium account'
+           when balance >= 25000 then 'standard account'
+           else 'basic account'
+       end as account_category
+from accounts;
+
+select transaction_id,
+       account_id,
+       transaction_type,
+       amount,
+       transaction_date,
+       case
+           when amount >= 20000 then 'high transaction'
+           when amount >= 5000 then 'medium transaction'
+           else 'low transaction'
+       end as transaction_category
+from transactions
+order by amount desc;
+
+select account_id,
+       balance,
+       rank() over (order by balance desc) as balance_rank
+from accounts;
+
+
+SELECT transaction_id,
+       Amount,
+       SUM(Amount) OVER (ORDER BY transaction_date) AS RunningTotal
+FROM Transactions;
+
+select transaction_id,
+       amount,
+       avg(amount) over () as average_transaction
+from transactions;
+
+select c.customer_id,
+       c.first_name,
+       c.last_name,
+       a.account_id,
+       a.balance,
+       rank() over (order by a.balance desc) as balance_rank
+from customers c
+join accounts a
+  on c.customer_id = a.customer_id;
+  
+  select account_id,
+       customer_id,
+       balance,
+       sum(balance) over (order by account_id) as running_total_balance
+from accounts;
+
+select transaction_id,
+       account_id,
+       amount,
+       max(amount) over () as max_transaction_amount
+from transactions;
