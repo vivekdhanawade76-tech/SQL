@@ -347,3 +347,135 @@ select transaction_id,
        amount,
        max(amount) over () as max_transaction_amount
 from transactions;
+
+
+
+select *
+from customers
+where first_name like 'a%';
+
+select *
+from customers
+where email like '%gmail%';
+
+
+select *
+from customers
+where first_name like 'r%';
+
+select *
+from customers
+where email like '%yahoo%';
+
+select *
+from customers
+where last_name like 'p%';
+
+select *
+from customers
+where phone like '%99';
+
+select *
+from accounts
+where account_type in ('savings', 'current');
+
+select *
+from transactions
+where transaction_type in ('deposit', 'withdrawal');
+
+select *
+from customers
+where customer_id in (101, 102, 105);
+
+select *
+from accounts
+where account_type in ('salary', 'savings');
+
+select *
+from transactions
+where transaction_type in ('payment', 'deposit');
+
+select *
+from customers
+where customer_id in (103, 104);
+
+select *
+from accounts
+where account_id in (1001, 1002, 1005);
+
+select *
+from customers
+order by last_name asc;
+
+select *
+from accounts
+order by balance desc;
+
+select *
+from transactions
+order by transaction_date desc;
+
+select *
+from customers
+order by first_name asc;
+
+select *
+from accounts
+order by account_type asc;
+
+select *
+from transactions
+order by amount desc;
+
+select *
+from customers
+order by date_of_birth asc;
+
+select *
+from accounts
+order by balance desc
+limit 5;
+
+select *
+from customers
+limit 3;
+
+select *
+from transactions
+limit 5 offset 3;
+
+select *
+from transactions
+order by amount desc
+limit 3;
+
+
+select *
+from customers
+limit 4;
+
+
+select *
+from accounts
+limit 3 offset 2;
+
+select *
+from transactions
+order by transaction_date desc
+limit 5;
+
+select *
+from accounts
+where account_type = 'savings'
+order by balance desc;
+
+select *
+from customers
+where first_name like 's%'
+limit 5;
+
+select *
+from transactions
+where transaction_type in ('deposit', 'withdrawal')
+order by transaction_date desc;
+
