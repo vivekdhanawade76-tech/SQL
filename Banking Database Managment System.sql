@@ -479,3 +479,111 @@ from transactions
 where transaction_type in ('deposit', 'withdrawal')
 order by transaction_date desc;
 
+
+select * from customers;
+
+select
+first_name,
+upper(first_name) as uppercasename
+from customers;
+
+select
+first_name,
+lower(first_name) as lowercasename
+from customers;
+
+select
+first_name,
+length(first_name) as namelength
+from customers;
+
+select
+first_name,
+left(first_name, 3) as initials
+from customers;
+
+select
+concat(first_name, ' - ', last_name) as fullname
+from customers;
+
+select * from customers;
+
+SELECT CURDATE(); 
+
+SELECT NOW();
+
+select
+customer_id,
+year(date_of_birth) as birthyear
+from customers;
+
+select
+customer_id,
+month(date_of_birth) as birthmonth
+from customers;
+
+select
+customer_id,
+datediff(curdate(), date_of_birth) as days
+from customers;
+
+select
+first_name,
+date_of_birth,
+if(year(date_of_birth) <= 1995, 'adult', 'young') as category
+from customers;
+
+select
+first_name,
+ifnull(phone, 'not available') as phonenumber
+from customers;
+
+select greatest(
+  '2000-09-20',
+  '1995-06-18',
+  '1997-09-12',
+  '1993-11-25'
+) as latestbirthdate;
+
+select least(
+  '2000-09-20',
+  '1995-06-18',
+  '1997-09-12',
+  '1993-11-25'
+) as earliestbirthdate;
+
+select
+first_name,
+nullif(first_name, 'priya') as result
+from customers;
+
+select sum(balance) as total_balance
+from accounts;
+
+
+select avg(balance) as average_balance
+from accounts;
+
+
+select max(balance) as highest_balance
+from accounts;
+
+select min(balance) as lowest_balance
+from accounts;
+
+select count(*) as total_accounts
+from accounts;
+
+select
+account_type,
+sum(balance) as totalbalance
+from accounts
+group by account_type;
+
+select
+account_type,
+sum(balance) as totalbalance
+from accounts
+group by account_type
+having sum(balance) > 25000;
+
