@@ -587,3 +587,63 @@ from accounts
 group by account_type
 having sum(balance) > 25000;
 
+
+
+select
+loan_id,
+customer_id,
+loan_amount,
+rank() over (order by loan_amount desc) as loanrank
+from loans;
+
+select
+loan_id,
+customer_id,
+loan_amount,
+dense_rank() over (order by loan_amount desc) as denserank
+from loans;
+
+select
+loan_id,
+customer_id,
+loan_amount,
+row_number() over (order by loan_amount desc) as rownumber
+from loans;
+
+select
+loan_id,
+customer_id,
+loan_amount,
+row_number() over (
+  partition by customer_id
+  order by loan_amount desc
+) as rownum
+from loans;
+
+select
+  loan_id,
+  customer_id,
+  loan_amount,
+  sum(loan_amount) over (
+    order by loan_amount desc
+  ) as runningtotal
+from loans;
+
+select
+  loan_id,
+  customer_id,
+  loan_amount,
+  lag(loan_amount) over (
+    order by loan_amount desc
+  ) as previousloanamount
+from loans;
+
+select
+  loan_id,
+  customer_id,
+  loan_amount,
+  lead(loan_amount) over (
+    order by loan_amount desc
+  ) as nextloanamount
+from loans;
+
