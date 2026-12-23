@@ -647,3 +647,53 @@ select
   ) as nextloanamount
 from loans;
 
+select
+  a.account_id,
+  a.account_type,
+  a.balance,
+  t.transaction_id,
+  t.transaction_date,
+  t.transaction_type,
+  t.amount
+from accounts a
+inner join transactions t
+  on a.account_id = t.account_id;
+  
+  select
+  a.account_id,
+  a.account_type,
+  a.balance,
+  t.transaction_id,
+  t.transaction_date,
+  t.transaction_type,
+  t.amount
+from accounts a
+left join transactions t
+  on a.account_id = t.account_id;
+  
+  select
+  a.account_id,
+  a.account_type,
+  a.balance,
+  t.transaction_id,
+  t.transaction_date,
+  t.transaction_type,
+  t.amount
+from accounts a
+inner join transactions t
+  on a.account_id = t.account_id
+where t.transaction_type = 'deposit';
+
+select
+  a.account_id,
+  a.account_type,
+  a.balance,
+  t.transaction_id,
+  t.transaction_date,
+  t.transaction_type,
+  t.amount
+from accounts a
+inner join transactions t
+  on a.account_id = t.account_id
+where a.balance > 30000
+order by a.balance desc;
